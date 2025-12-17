@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuestMe - Teka-Teki Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landingPage" class="page active">
+        <div class="landing-bg">
+            <div class="leaf">🍃</div>
+            <div class="leaf">🌿</div>
+            <div class="leaf">🍃</div>
+            <div class="leaf">🌿</div>
+            <div class="lightning">⚡</div>
+        </div>
+        <div class="landing-content">
+            <div class="logo-landing">
+                <div class="logo-icon">⚡🌿</div>
+                <h1>QuestMe</h1>
+                <p class="tagline">Teka-Teki Bersama Rakan</p>
+            </div>
+            <div class="landing-buttons">
+                <button class="btn-primary" onclick="goToAuth('login')">🔑 Login</button>
+                <button class="btn-secondary" onclick="goToAuth('register')">✨ Daftar</button>
+            </div>
+            <div class="features">
+                <div class="feature-item">
+                    <span class="feature-icon">🏢</span>
+                    <p>Buat Agency</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">🎯</span>
+                    <p>Teka-Teki</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">🏆</span>
+                    <p>Kumpul Piala</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Page -->
+    <div id="authPage" class="page">
+        <button class="btn-back" onclick="goToLanding()">← Kembali</button>
+        <div class="auth-container">
+            <div class="auth-logo">
+                <span class="logo-icon">⚡🌿</span>
+                <h2>QuestMe</h2>
+            </div>
+            
+            <div class="auth-tabs">
+                <button class="tab-btn active" id="loginTab" onclick="switchAuthTab('login')">Login</button>
+                <button class="tab-btn" id="registerTab" onclick="switchAuthTab('register')">Daftar</button>
+            </div>
+
+            <!-- Form Login -->
+            <div id="loginForm" class="auth-form active">
+                <div class="input-group">
+                    <label>👤 Username</label>
+                    <input type="text" id="loginUsername" placeholder="Masukkan username">
+                </div>
+                <div class="input-group">
+                    <label>🔒 Password</label>
+                    <input type="password" id="loginPassword" placeholder="Masukkan password">
+                </div>
+                <button class="btn-auth" onclick="loginUser()">Masuk ⚡</button>
+                <p class="error-msg" id="loginError"></p>
+            </div>
+
+            <!-- Form Daftar -->
+            <div id="registerForm" class="auth-form">
+                <div class="input-group">
+                    <label>👤 Username</label>
+                    <input type="text" id="regUsername" placeholder="Pilih username (min 3 huruf)">
+                </div>
+                <div class="input-group">
+                    <label>🔒 Password</label>
+                    <input type="password" id="regPassword" placeholder="Buat password (min 6 huruf)">
+                </div>
+                <div class="input-group">
+                    <label>🔒 Sahkan Password</label>
+                    <input type="password" id="regConfirmPassword" placeholder="Taip password sekali lagi">
+                </div>
+                <button class="btn-auth" onclick="registerUser()">Daftar ✨</button>
+                <p class="error-msg" id="regError"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Page -->
+    <div id="mainPage" class="page">
+        <nav class="navbar">
+            <div class="nav-left">
+                <span class="logo-icon">⚡🌿</span>
+                <span class="nav-title">QuestMe</span>
+            </div>
+            <div class="nav-right">
+                <div class="trophy-display" id="trophyDisplay">
+                    <span class="trophy-icon">🏆</span>
+                    <span id="trophyCount">0</span>
+                </div>
+                <div class="user-info">
+                    <span id="usernameDisplay"></span>
+                </div>
+                <button onclick="logoutUser()" class="btn-logout">Logout</button>
+            </div>
+        </nav>
+
+        <div class="main-container">
+            <div class="tabs">
+                <button class="main-tab active" onclick="switchTab('agencies')">
+                    <span>🏢</span>
+                    <span>Agency</span>
+                </button>
+                <button class="main-tab" onclick="switchTab('public')">
+                    <span>🌐</span>
+                    <span>Awam</span>
+                </button>
+                <button class="main-tab" onclick="switchTab('history')">
+                    <span>📋</span>
+                    <span>Soalan Saya</span>
+                </button>
+            </div>
+
+            <!-- Tab Agencies -->
+            <div id="agenciesTab" class="tab-content active">
+                <div class="tab-header">
+                    <h3>🏢 My Agencies</h3>
+                    <button class="btn-create-agency" onclick="showCreateAgency()">➕ Buat Agency</button>
+                </div>
+
+                <!-- Create Agency Form -->
+                <div id="createAgencyForm" class="create-form" style="display: none;">
+                    <h3>🏢 Buat Agency Baru</h3>
+                    <div class="input-group">
+                        <label>📝 Nama Agency</label>
+                        <input type="text" id="agencyName" placeholder="Contoh: Kelas 5A, Team Gigih, Office Squad">
+                    </div>
+                    <div class="input-group">
+                        <label>📄 Penerangan (Optional)</label>
+                        <textarea id="agencyDesc" placeholder="Penerangan tentang agency..." rows="3"></textarea>
+                    </div>
+                    <div class="button-group">
+                        <button class="btn-auth" onclick="createAgency()">🚀 Buat Agency</button>
+                        <button class="btn-cancel" onclick="hideCreateAgency()">Batal</button>
+                    </div>
+                    <p class="error-msg" id="agencyError"></p>
+                    <p class="success-msg" id="agencySuccess"></p>
+                </div>
+
+                <!-- Agency List -->
+                <div id="agencyList"></div>
+                <div id="noAgencies" class="no-data">
+                    <span class="no-data-icon">🏢</span>
+                    <p>Anda belum ada agency</p>
+                    <small>Buat agency untuk bermain dengan kumpulan anda!</small>
+                </div>
+            </div>
+
+            <!-- Tab Agency Room (Hidden by default) -->
+            <div id="agencyRoomTab" class="tab-content">
+                <div class="room-header">
+                    <button class="btn-back-room" onclick="backToAgencies()">← Kembali</button>
+                    <div class="room-info">
+                        <h3 id="roomName">Agency Name</h3>
+                        <p id="roomCode">Code: XXXXX</p>
+                    </div>
+                    <button class="btn-share" onclick="shareAgency()">📤 Share Code</button>
+                </div>
+
+                <div class="room-tabs">
+                    <button class="room-tab active" onclick="switchRoomTab('questions')">📝 Teka-Teki</button>
+                    <button class="room-tab" onclick="switchRoomTab('members')">👥 Ahli</button>
+                    <button class="room-tab admin-only" onclick="switchRoomTab('create')" style="display: none;">➕ Buat Soalan</button>
+                </div>
+
+                <!-- Questions in Room -->
+                <div id="roomQuestionsTab" class="room-tab-content active">
+                    <div id="roomQuestionsList"></div>
+                    <div id="noRoomQuestions" class="no-data">
+                        <span class="no-data-icon">📝</span>
+                        <p>Tiada teka-teki lagi</p>
+                    </div>
+                </div>
+
+                <!-- Members in Room -->
+                <div id="roomMembersTab" class="room-tab-content">
+                    <div id="membersList"></div>
+                </div>
+
+                <!-- Create Question (Admin Only) -->
+                <div id="roomCreateTab" class="room-tab-content">
+                    <div class="create-form">
+                        <h3>⚡ Buat Teka-Teki untuk Agency</h3>
+                        <div class="input-group">
+                            <label>📝 Soalan</label>
+                            <textarea id="roomQuestion" placeholder="Tulis soalan teka-teki..." rows="5"></textarea>
+                        </div>
+                        <div class="input-group">
+                            <label>✅ Jawapan</label>
+                            <input type="text" id="roomAnswer" placeholder="Jawapan">
+                        </div>
+                        <button class="btn-auth" onclick="createRoomQuestion()">🚀 Hantar</button>
+                        <p class="error-msg" id="roomQuestionError"></p>
+                        <p class="success-msg" id="roomQuestionSuccess"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Public Riddles -->
+            <div id="publicTab" class="tab-content">
+                <div class="tab-header">
+                    <h3>🌐 Teka-Teki Awam</h3>
+                    <button class="btn-refresh" onclick="loadPublicRiddles()">🔄</button>
+                </div>
+                <button class="btn-create-agency" onclick="showCreatePublic()">➕ Buat Soalan Awam</button>
+                
+                <!-- Create Public Question -->
+                <div id="createPublicForm" class="create-form" style="display: none;">
+                    <h3>⚡ Buat Teka-Teki Awam</h3>
+                    <div class="input-group">
+                        <label>📝 Soalan</label>
+                        <textarea id="publicQuestion" placeholder="Tulis soalan..." rows="5"></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label>✅ Jawapan</label>
+                        <input type="text" id="publicAnswer" placeholder="Jawapan">
+                    </div>
+                    <div class="button-group">
+                        <button class="btn-auth" onclick="createPublicQuestion()">🚀 Hantar</button>
+                        <button class="btn-cancel" onclick="hideCreatePublic()">Batal</button>
+                    </div>
+                    <p class="error-msg" id="publicError"></p>
+                    <p class="success-msg" id="publicSuccess"></p>
+                </div>
+
+                <div id="publicRiddlesList"></div>
+                <div id="noPublicRiddles" class="no-data">
+                    <span class="no-data-icon">🌱</span>
+                    <p>Tiada teka-teki awam</p>
+                </div>
+            </div>
+
+            <!-- Tab History -->
+            <div id="historyTab" class="tab-content">
+                <div class="tab-header">
+                    <h3>📋 Soalan Saya</h3>
+                    <button class="btn-refresh" onclick="loadHistory()">🔄</button>
+                </div>
+                <div id="historyList"></div>
+                <div id="noHistory" class="no-data">
+                    <span class="no-data-icon">🌿</span>
+                    <p>Anda belum buat soalan</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Join Agency Modal -->
+    <div id="joinModal" class="modal">
+        <div class="modal-content">
+            <h3>🔑 Join Agency</h3>
+            <div class="input-group">
+                <label>Masukkan Code Agency</label>
+                <input type="text" id="joinCode" placeholder="Contoh: ABC123">
+            </div>
+            <div class="button-group">
+                <button class="btn-auth" onclick="joinAgency()">Join</button>
+                <button class="btn-cancel" onclick="closeJoinModal()">Batal</button>
+            </div>
+            <p class="error-msg" id="joinError"></p>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
